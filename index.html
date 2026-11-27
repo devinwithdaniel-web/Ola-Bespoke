@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ola Bespoke Tailoring | Ibadan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Work+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #14213d;
+            --bg: #eef1f6;
+            --card: #fff;
+            --text: #1b2233;
+            --mute: #5b6478;
+            --pin: #c8102e;
+            --line: #d3d9e6
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root {
+                --bg: #0d1526;
+                --card: #16213a;
+                --text: #e8ecf5;
+                --mute: #9aa6c0;
+                --line: #2a3858
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font: 400 17px/1.7 'Work Sans', system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.1
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--pin);
+            outline-offset: 3px
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 22px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--ink);
+            color: #fff
+        }
+
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            gap: 14px
+        }
+
+        .logo {
+            font-family: 'Bodoni Moda', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            font-size: .92rem
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            color: #c8d1e6;
+            white-space: nowrap
+        }
+
+        nav a:hover {
+            color: #fff;
+            background: #ffffff1a
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 26px;
+            border-radius: 4px;
+            background: var(--pin);
+            color: #fff;
+            text-decoration: none;
+            font: inherit;
+            font-weight: 600;
+            border: 0;
+            cursor: pointer
+        }
+
+        .btn.ghost {
+            background: none;
+            border: 1.5px solid #6b7aa3
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .hero {
+            background: var(--ink);
+            color: #fff;
+            padding: 110px 0 0;
+            overflow: hidden
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 9vw, 6.4rem);
+            max-width: 12ch
+        }
+
+        .hero p {
+            max-width: 48ch;
+            margin: 24px 0 32px;
+            color: #c8d1e6;
+            font-size: 1.15rem
+        }
+
+        .tape {
+            margin-top: 80px;
+            height: 64px;
+            background: #f3d27a;
+            position: relative;
+            color: #3a2f10;
+            background-image: repeating-linear-gradient(90deg, #3a2f10 0 1.5px, transparent 1.5px 12px), repeating-linear-gradient(90deg, #3a2f10 0 1.5px, transparent 1.5px 60px);
+            background-size: 12px 14px, 60px 26px;
+            background-repeat: repeat-x;
+            animation: run 1.6s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        @keyframes run {
+            from {
+                transform: translateX(-35%)
+            }
+
+            to {
+                transform: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .tape {
+                animation: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        section {
+            padding: 110px 0
+        }
+
+        section.alt {
+            background: var(--card)
+        }
+
+        section.dark {
+            background: var(--ink);
+            color: #fff
+        }
+
+        section.dark .lead {
+            color: #c8d1e6
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4.6vw, 3.2rem);
+            margin-bottom: 16px
+        }
+
+        .lead {
+            color: var(--mute);
+            max-width: 60ch;
+            margin-bottom: 48px;
+            font-size: 1.05rem
+        }
+
+        .grid {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .alt .card {
+            background: var(--bg)
+        }
+
+        .card .body {
+            padding: 22px
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 8px
+        }
+
+        .card p {
+            color: var(--mute);
+            font-size: .97rem
+        }
+
+        .price {
+            margin-top: 12px;
+            font-weight: 600
+        }
+
+        .pic {
+            aspect-ratio: 4/3;
+            width: 100%;
+            object-fit: cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+            color: #fff;
+            font-weight: 600;
+            font-size: .9rem
+        }
+
+        .p0 {
+            background: repeating-linear-gradient(45deg, #1c2b4d 0 6px, #22345c 6px 12px)
+        }
+
+        .p1 {
+            background: linear-gradient(90deg, #ffffff1f 50%, transparent 0), linear-gradient(#ffffff1f 50%, transparent 0), #6b2737;
+            background-size: 24px 24px
+        }
+
+        .p2 {
+            background: repeating-linear-gradient(90deg, #2f3a2f 0 3px, #3a473a 3px 6px)
+        }
+
+        .p3 {
+            background: repeating-linear-gradient(0deg, #d8c9a8 0 2px, #cdbd98 2px 5px);
+            color: #3a2f10
+        }
+
+        .p4 {
+            background: radial-gradient(circle, #ffffff22 1.5px, transparent 2px) 0 0/14px 14px, #8a5a2b
+        }
+
+        .p5 {
+            background: repeating-linear-gradient(135deg, #f0ece0 0 8px, #e3dcc8 8px 16px);
+            color: #3a2f10
+        }
+
+        .gal {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr))
+        }
+
+        .gal .pic {
+            aspect-ratio: 4/5;
+            border-radius: 6px
+        }
+
+        .steps {
+            counter-reset: s;
+            border-left: 2px dashed var(--pin);
+            margin-left: 12px;
+            max-width: 720px
+        }
+
+        .steps li {
+            list-style: none;
+            padding: 0 0 44px 34px;
+            position: relative
+        }
+
+        .steps li::before {
+            counter-increment: s;
+            content: counter(s);
+            position: absolute;
+            left: -16px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--pin);
+            color: #fff;
+            font: 600 14px/30px 'Work Sans';
+            text-align: center
+        }
+
+        .steps b {
+            display: block;
+            font-size: 1.15rem
+        }
+
+        .steps span {
+            color: var(--mute)
+        }
+
+        .stats {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
+        }
+
+        .stat {
+            border-top: 3px solid var(--pin);
+            padding-top: 12px
+        }
+
+        .stat b {
+            font: 700 2.8rem 'Bodoni Moda', serif;
+            display: block;
+            line-height: 1.1
+        }
+
+        .stat span {
+            opacity: .8;
+            font-size: .95rem
+        }
+
+        .two {
+            display: grid;
+            gap: 48px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            align-items: center
+        }
+
+        .two p+p {
+            margin-top: 18px
+        }
+
+        .two .pic {
+            border-radius: 6px;
+            aspect-ratio: 4/5
+        }
+
+        .time {
+            border-left: 3px solid var(--pin);
+            max-width: 760px;
+            margin-left: 8px
+        }
+
+        .time div {
+            padding: 0 0 38px 28px
+        }
+
+        .time b {
+            font: 700 1.5rem 'Bodoni Moda', serif;
+            display: block
+        }
+
+        .time span {
+            color: var(--mute)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            background: var(--ink);
+            color: #fff;
+            font-weight: 600
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        blockquote {
+            background: var(--bg);
+            border-left: 4px solid var(--pin);
+            padding: 26px;
+            border-radius: 0 6px 6px 0
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 12px;
+            color: var(--mute);
+            font-size: .9rem;
+            font-style: normal
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 20px 0;
+            max-width: 820px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem
+        }
+
+        details p {
+            color: var(--mute);
+            margin-top: 10px
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--pin);
+            color: #fff;
+            font-size: .8rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px
+        }
+
+        .areas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .areas span {
+            border: 1.5px solid var(--line);
+            padding: 9px 18px;
+            border-radius: 24px;
+            background: var(--card)
+        }
+
+        .offer {
+            background: var(--pin);
+            color: #fff;
+            text-align: center;
+            padding: 90px 0
+        }
+
+        .offer .btn {
+            background: #fff;
+            color: var(--pin)
+        }
+
+        .offer p {
+            max-width: 50ch;
+            margin: 0 auto 26px
+        }
+
+        .form {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 34px;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+        }
+
+        .form .full {
+            grid-column: 1/-1
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-size: .9rem;
+            color: var(--mute)
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--text);
+            width: 100%
+        }
+
+        textarea {
+            min-height: 110px
+        }
+
+        footer {
+            background: var(--ink);
+            color: #aab6d3;
+            padding: 60px 0 30px
+        }
+
+        footer .grid {
+            margin-bottom: 30px
+        }
+
+        footer h3 {
+            color: #fff;
+            font-size: 1.15rem;
+            margin-bottom: 10px
+        }
+
+        footer a {
+            display: block;
+            text-decoration: none;
+            padding: 3px 0
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="#home">Ola Bespoke</a>
+            <nav aria-label="Main">
+                <a href="#services">Services</a><a href="#process">Process</a><a href="#gallery">Gallery</a><a
+                    href="#fabrics">Fabrics</a><a href="#about">About</a><a href="#team">Team</a><a
+                    href="#pricing">Prices</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a
+                    href="#tips">Tips</a><a href="#book">Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero" id="home">
+            <div class="wrap">
+                <h1>Suits cut to your measurements.</h1>
+                <p>Bespoke suits, native wear and wedding outfits, made by hand in Ibadan since 2009. Book a fitting and
+                    collect your outfit on the date we agree.</p>
+                <div class="btns"><a class="btn" href="#book">Book a fitting</a><a class="btn ghost" href="#pricing">See
+                        prices</a></div>
+            </div>
+            <div class="tape" aria-hidden="true"></div>
+        </div>
+
+        <section class="alt">
+            <div class="wrap">
+                <div class="stats" id="stats"></div>
+            </div>
+        </section>
+        <section id="services">
+            <div class="wrap">
+                <h2>What we make</h2>
+                <p class="lead">Every piece is measured on you, cut from your chosen fabric and fitted twice before it
+                    leaves the shop.</p>
+                <div class="grid" id="services-list"></div>
+            </div>
+        </section>
+        <section class="alt" id="process">
+            <div class="wrap">
+                <h2>How an order works</h2>
+                <p class="lead">Six steps from first visit to collection. You always know the date your outfit is ready.
+                </p>
+                <ol class="steps" id="steps"></ol>
+            </div>
+        </section>
+        <section id="gallery">
+            <div class="wrap">
+                <h2>Our work</h2>
+                <p class="lead">A look at what leaves the shop every week.</p>
+                <div class="gal" id="gal"></div>
+            </div>
+        </section>
+        <div class="offer">
+            <div class="wrap">
+                <h2>Wedding in the next 3 months?</h2>
+                <p>Book your group measurements early. Groups of 10 or more get 10% off labour.</p><a class="btn"
+                    href="#book">Book a group fitting</a>
+            </div>
+        </div>
+        <section id="fabrics">
+            <div class="wrap">
+                <h2>Fabrics in stock</h2>
+                <p class="lead">Bring your own cloth if you prefer. Labour price stays the same.</p>
+                <div class="grid" id="fab"></div>
+            </div>
+        </section>
+        <section class="alt" id="about">
+            <div class="wrap">
+                <div class="two">
+                    <div>
+                        <h2>Cut by hand, finished on time</h2>
+                        <p>Ola Bespoke started in 2009 with one sewing machine and a table in a rented room. The first
+                            customers were neighbours who needed hems fixed. Within a year they were asking for full
+                            suits.</p>
+                        <p>Today the shop has five tailors, a cutting table and a pressing room. The owner still takes
+                            every measurement himself, because a good fit starts with accurate numbers.</p>
+                        <p>We make suits, native wear and wedding outfits for men, women and children. Every order has a
+                            written measurement file, a first fitting and a collection date.</p>
+                        <p>When you come back for a second outfit, we already have your measurements. Most repeat orders
+                            need no new fitting at all.</p>
+                    </div>
+                    <div class="pic p0" data-img="">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWIVrnYRIb7uZZYObXntflEAC6q1JiSkkGLK7CIPL6BA&s=10"
+                            alt="Mr. Ola, master tailor" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="dark" id="team">
+            <div class="wrap">
+                <h2>The people who sew your outfit</h2>
+                <p class="lead">Five tailors, each with a speciality, working in one shop so quality stays consistent.
+                </p>
+                <div class="grid" id="team-list"></div>
+            </div>
+        </section>
+        <section id="history">
+            <div class="wrap">
+                <h2>Our story</h2>
+                <p class="lead">Fifteen years of steady growth.</p>
+                <div class="time" id="time"></div>
+            </div>
+        </section>
+        <section class="alt" id="pricing">
+            <div class="wrap">
+                <h2>Prices</h2>
+                <p class="lead">Labour prices. Fabric is extra unless you bring your own. The final price is confirmed
+                    after measuring.</p>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Outfit</th>
+                                <th>From</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <p class="lead" style="margin-top:24px">Pay 50% at measuring and the balance at collection. Rush orders
+                    under 7 days cost 30% more.</p>
+            </div>
+        </section>
+        <section id="reviews">
+            <div class="wrap">
+                <h2>What clients say</h2>
+                <p class="lead">Replace these with real reviews before you launch.</p>
+                <div class="grid" id="rev"></div>
+            </div>
+        </section>
+        <section class="alt" id="faq">
+            <div class="wrap">
+                <h2>Common questions</h2>
+                <p class="lead">Can't find your answer? Message us on WhatsApp.</p>
+                <div id="faqs"></div>
+            </div>
+        </section>
+        <section id="tips">
+            <div class="wrap">
+                <h2>Tailor's notes</h2>
+                <p class="lead">Short guides to help you order the right outfit.</p>
+                <div class="grid" id="tip"></div>
+            </div>
+        </section>
+        <section class="alt" id="areas">
+            <div class="wrap">
+                <h2>Where we deliver</h2>
+                <p class="lead">Free delivery on orders above ₦100,000 within these areas.</p>
+                <div class="areas" id="area"></div>
+            </div>
+        </section>
+        <div class="offer">
+            <div class="wrap">
+                <h2>Ready for a better fit?</h2>
+                <p>Tell us what you need and the date. We reply the same day.</p><a class="btn" href="#book">Book a
+                    fitting</a>
+            </div>
+        </div>
+        <section id="book">
+            <div class="wrap">
+                <h2>Book a fitting</h2>
+                <p class="lead">Fill in the form and it opens WhatsApp with your request ready to send.</p>
+                <form class="form" id="f">
+                    <label>Your name<input name="n" required autocomplete="name"></label>
+                    <label>Outfit<select name="o" id="sel"></select></label>
+                    <label class="full">Date you need it by<input type="date" name="d" required></label>
+                    <label class="full">Notes (fabric, colour, number of outfits)<textarea name="t"></textarea></label>
+                    <div class="full"><button class="btn" type="submit">Send on WhatsApp</button></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="grid">
+                <div>
+                    <h3>Ola Bespoke</h3>12 Example Street, Ibadan<br>Mon to Sat, 9am to 6pm<br><a
+                        href="tel:+234 916 423 0308">+234 916 423 0308</a>
+                </div>
+                <div>
+                    <h3>Shop</h3><a href="#services">Services</a><a href="#pricing">Prices</a><a
+                        href="#gallery">Gallery</a><a href="#fabrics">Fabrics</a>
+                </div>
+                <div>
+                    <h3>Company</h3><a href="#about">About</a><a href="#team">Team</a><a href="#reviews">Reviews</a><a
+                        href="#faq">FAQ</a>
+                </div>
+            </div>© <span id="y"></span> Ola Bespoke Tailoring. Ibadan, Nigeria.
+        </div>
+    </footer>
+
+    <script>
+        /* ===== EDIT HERE =====
+           WHATSAPP: tailor's number, no + or spaces.
+           Put real photo paths or URLs in the img field of any item below (e.g. img:"images/suit1.jpg").
+           Items with an empty img show a patterned placeholder. */
+        var WHATSAPP = "2349164230308";
+
+        var stats = [["15+", "years in business"], ["4,000", "outfits delivered"], ["5", "tailors in the shop"], ["2", "fittings on every order"]];
+        var services = [
+            { n: "Two-piece suit", d: "Jacket and trousers, fully lined, with your choice of lapel, vents and buttons.", p: "From ₦85,000 · 14 days", img: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR00m7QvaTSTTFrxpJrK27t8fonvOUgMm7Y3uG-vGtwVamFZ0k14E5pu5xdRuPtbNpB4NcA1k272cBZcG0gx9XkKPPVgX9TQ804Njxd3Y6M3P4MeVp7YZuH&usqp=CAc" },
+            { n: "Three-piece suit", d: "Adds a waistcoat cut from the same cloth for a sharper, formal look.", p: "From ₦110,000 · 18 days", img: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRyOoW_FSGtdSdAPxyLnaFZy5xodXeCA2sN7kpZD5Perwm3bu7YSWnFGvZAl7eibefqX6QUhF1x_f3Imdm7SHCLmLB7-5Xle1XILI1yib8o9M-KQkh9FiiJ51hJzYcy&usqp=CAc" },
+            { n: "Native wear", d: "Senator, kaftan, buba and sokoto in lace, aso-oke or cotton.", p: "From ₦45,000 · 10 days", img: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTD21jSSv16yDMkZN36I_tNsxijF2VjKQum_IXd4gGfbE2YjXMkg5ae8x8xSItF0SRQH6_bRHFGHVpRXfEe7rIgxNrzrthqpQpd-Aw7k_jHgirw2Oyaqj6aS1Q&usqp=CAc" },
+            { n: "Agbada", d: "Three-piece agbada with hand embroidery on the neck and chest.", p: "From ₦90,000 · 16 days", img: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRrtIVOZn5KbDuMJQ1KtyVIX4UGFS7D6gqdhOjRFYynodfxzMCyapsk_sk9yDKA98eeg_H_-FHhCydJFLso08yWwAFoh0kziCZ_Tu64wix0tyYBG1JypZ3gHg&usqp=CAc" },
+            { n: "Wedding and aso-ebi", d: "Matching outfits for the couple, family or a full group, delivered together.", p: "Quote per group · 21 days", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt5TG1vvQ5BI6k801uAi5aoEdLy--zVXRExwLY8qnDLg&s=10" },
+            { n: "Women's tailoring", d: "Gowns, skirt suits, blouses and corporate wear cut to your shape.", p: "From ₦35,000 · 10 days", img: "https://c8.alamy.com/comp/CXXHJM/women-with-sewing-machines-in-a-tailoring-shop-in-zanzibar-tanzania-CXXHJM.jpg" },
+            { n: "School and corporate uniforms", d: "Bulk orders with the same cut and colour across every piece.", p: "Quote per order · 14 days", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbFfGFEjgRd-h2JM5-hw2EwBKRU6Wi-wR013d9eyjzTw&s=10" },
+            { n: "Alterations", d: "Hems, taking in, letting out and zip repairs on clothes you already own.", p: "From ₦3,000 · 2 days", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX7bEs6ybUb6YF3b6rxX8QjTfGWaFNc8t26yg_iXLOyA&s=10" }];
+        var steps = [
+            ["Choose a style and fabric", "Bring a photo or pick from our style book and fabric rolls. We help you match cloth to the occasion."],
+            ["Get measured", "We take 14 measurements and write them in your file. Reorders use the same file."],
+            ["Pay the deposit", "50% secures your fabric and your collection date."],
+            ["Cutting and sewing", "Your outfit is cut by hand and sewn by the tailor who specialises in that style."],
+            ["First fitting", "Try the outfit on. We mark any change with chalk and adjust."],
+            ["Final pressing and collection", "We press the outfit and hand it over on the agreed date, or deliver it."]];
+        var gallery = [
+            ["Navy two-piece", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUbu-1exxZ5sc1uNBF_dpfFcJH-BO7TYDrp5xxNjBo4g&s"],
+            ["Burgundy three-piece", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4mx3-L5JG7QBfBxLWrPDRF0TVHbN1hFpu-cfnuCN_DQ&s=10"],
+            ["Olive kaftan", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWRY8m0YbmvHJF8vqDj4SVKaC-s7bTk0fb4FNoBN3IuA&s"],
+            ["Sand senator", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJEQY_T8S_U6BlpdkiyL7NfgjxfXhTiwjntnuaCEYiAg&s=10"],
+            ["Brown tweed jacket", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXmDez6Nfjevv-9rfL-jPFCWjcmbLOh8wwtR8kdWuvow&s=10"],
+            ["Ivory agbada", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnV5JQ045jGjnYEZTmMI-sG7OVqwyUHwrlqh8Joz3Plg&s=10"],
+            ["Wine lace aso-ebi", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn3md4FGZ9I7-NNBYGap3Lm3oEslLXF-VohOI6AqRAXg&s=10"],
+            ["Indigo aso-oke", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC7p6SctJdVtZr3emkPlvLMTXUCsnoNcffFh6gZRCDtQ&s"],
+            ["Grey wedding suit", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjkiZFLpl3ti2hypaAmijoEBCSRB-NavsPuC4QZaHxCA&s=10"],
+            ["Black tuxedo", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ8WX9y7RM9Qi7yjj4XcnUGmhz78Fl_0lKs4-ZmtsdUw&s=10"],
+            ["Green gown", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzr2mtCyOKm7PHx5lSjlrxddXNNdhtFb0KPByPFCqVXg&s=10"],
+            ["White buba and sokoto", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4kCu1l8pjkXkKa5Efst2v484qWKAv0Oue5KKnqZtbpg&s=10"]
+        ];
+        var fabrics = [
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIgGt2VFyV4GztBsYZFFx81kBuClE410ZSG7YvjbITwQ&s=10"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxAk0wlOX6hUB1XKxinNW6Z01ggOcioEYAYsyPKDx2IA&s"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeVCFf42htB1iNeE0OROpuo6AsUbmHChCsf9oF2kYfPw&s=10"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROW2XGxoWWPfvaGIJmpCRp8RBS7_Yg_SYiBDg8KhdoRw&s=10"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIwYvP_S93l7AgGFwGjSS4WDkP9PBypeQhbNbTTpEkpA&s=10"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNqOMXCFc3aoroDvTrNK_HmanvSkV2A8M6MU7lVIXegA&s=10"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://i0.wp.com/clipkulture.com/wp-content/uploads/2020/06/screenshot-15916942418nkg4.jpg?fit=800%2C948&ssl=1"],
+            ["Navy wool", "Medium weight, holds a crease. Good for office suits.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV5Vo6uljDN8_3cvFSLftoSUPH2fMXyIc_4ouUJ3IUfti-bkmFDhZ-k6sH&s=10"],
+        ];
+        var team = [["Mr. Ola", "Master tailor. Takes every measurement and cuts every suit."], ["Bisi", "Women's tailoring and gowns. 11 years in the shop."], ["Kunle", "Native wear and agbada embroidery."], ["Sade", "Alterations and finishing. Presses every outfit."]];
+        var hist = [["2009", "One machine, one table"], ["2012", "Moved into our own shop on Example Street"], ["2015", "Hired the first two full-time tailors"], ["2018", "Started wedding and aso-ebi group orders"], ["2021", "Added a cutting room and a fitting room"], ["2024", "Passed 4,000 outfits delivered"]];
+        var prices = [["Two-piece suit", "₦85,000", "14 days"], ["Three-piece suit", "₦110,000", "18 days"], ["Senator or kaftan", "₦45,000", "10 days"], ["Agbada (3 pieces)", "₦90,000", "16 days"], ["Women's gown", "₦35,000", "10 days"], ["Corporate skirt suit", "₦55,000", "12 days"], ["Wedding group (10+)", "Quote", "21 days"], ["Alterations", "₦3,000", "2 days"]];
+        var reviews = [["The suit fit on the first fitting. I wore it to my brother's wedding and three people asked for the address.", "Tunde A., Bodija"], ["Forty aso-ebi outfits and every one was ready the day before the event, as promised.", "Mrs. Bello, Challenge"], ["He fixed a jacket another tailor had ruined. Fair price and done in two days.", "Emeka O., Dugbe"], ["I send my measurements by WhatsApp and he sews. It has fit every time.", "Dr. Ade, UI"], ["My agbada drew compliments all night. The embroidery is very neat.", "Femi K., Ring Road"], ["They made 60 school uniforms with no mistakes and delivered early.", "Mrs. Okoro, Agodi"], ["Honest tailor. He told me the cloth I chose would not hold the cut and suggested a better one.", "Segun L., Mokola"], ["My gown was ready a week before the wedding. I had time to relax.", "Titi A., Iyaganku"], ["Second suit from him. This time he used my old measurements and it fit perfectly.", "Kayode B., Apata"]];
+        var faq = [["How long does a suit take?", "14 days from your first measurement. Rush orders take 7 days at 30% extra."], ["Can I bring my own fabric?", "Yes. Labour price stays the same. Bring 3 metres for a two-piece suit and 5 metres for an agbada."], ["Do you deliver?", "Yes, within Ibadan. Delivery is free above ₦100,000 and charged by distance below that."], ["Can I order without coming to the shop?", "Yes, if you are a repeat client. We use the measurements already in your file."], ["What if the outfit does not fit?", "We adjust it for free at the second fitting and within 14 days of collection."], ["Do you copy a style from a photo?", "Yes. Send the photo on WhatsApp and we quote the price the same day."], ["How much deposit do I pay?", "50% when we take your measurements. The balance is due at collection."], ["Can you sew for children?", "Yes. Children's outfits cost 30% less. Measurements are taken the same way."], ["Do you sew for large groups?", "Yes. Groups of 10 or more get 10% off labour and one delivery date for everyone."], ["Which payment methods do you accept?", "Cash and bank transfer. We send a receipt for every payment."]];
+        var tips = [
+            [
+                "How to choose a suit colour",
+                "Navy and charcoal suit most skin tones and work at weddings, interviews and church. Start there before trying bolder colours.",
+                "https://www.menseventwear.com/cdn/shop/articles/navy-three-piece-suit-guide.png?v=1792116922"
+            ],
+            [
+                "How to measure for a reorder",
+                "Do not guess. Send us a photo of your last outfit and we compare it with the measurements already in your file.",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYXIAFm2ExaNOI41QLaJj5tSAs8IJ-z2QVthPGhaFgBw&s=10"
+            ],
+            [
+                "Aso-ebi: when to order",
+                "Order 6 weeks before the event. Collecting fabric for a large group takes longer than sewing it.",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq-57my6iHLLT5tHE7dnUI6r58rey1s-OSU3QoBdC3tw&s=10"
+            ],
+            [
+                "How to care for a wool suit",
+                "Hang it after every wear and rest it for two days between wears. Dry clean twice a year at most.",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo7145eLVhYLyBjqC781EGPDgxQ95isydfenWd1yAmLg&s=10"
+            ],
+            [
+                "Native wear for hot weather",
+                "Choose linen or light cotton, and ask for a looser cut around the chest and arms.",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDfS_UOnrCt0djL3bEUZAuV9qDUigFEDmnBXPL8hBFWw&s=10"
+            ],
+            [
+                "What to bring to a fitting",
+                "Wear the shoes and shirt you will use with the outfit. It changes how the trousers hang.",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP3oxjmW69hOIVVAZPx-qWDOaJfxhKdgMMr_csK09Gcw&s=10"
+            ],
+        ];
+
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+        function pic(label, img, i, cls) {
+            return img ? '<img class="pic" loading="lazy" src="' + esc(img) + '" alt="' + esc(label) + '">'
+                : '<div class="pic p' + (i % 6) + '" role="img" aria-label="' + esc(label) + '">' + esc(label) + '</div>';
+        }
+        function $(id) { return document.getElementById(id) }
+        $("stats").innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' }).join("");
+        $("services-list").innerHTML = services.map(function (s, i) { return '<article class="card">' + pic(s.n, s.img, i) + '<div class="body"><h3>' + s.n + '</h3><p>' + s.d + '</p><div class="price">' + s.p + '</div></div></article>' }).join("");
+        $("steps").innerHTML = steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>' }).join("");
+        $("gal").innerHTML = gallery.map(function (g, i) {
+            if (Array.isArray(g)) {
+                return pic(g[0], g[1], i);
+            }
+            return pic(g, "", i);
+        }).join("");
+        $("fab").innerHTML = fabrics.map(function (f, i) {
+            return '<article class="card">' + pic(f[0], f[2], i) +
+                '<div class="body"><h3>' + f[0] + '</h3><p>' + f[1] +
+                '</p></div></article>'
+        }).join("");
+        $("rev").innerHTML = reviews.map(function (r) { return '<blockquote>' + r[0] + '<cite>' + r[1] + '</cite></blockquote>' }).join("");
+        $("faqs").innerHTML = faq.map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>' }).join("");
+        $("tip").innerHTML = tips.map(function (t, i) { return '<article class="card">' + pic(t[0], t[2] || "", i + 2) + '<div class="body"><span class="tag">Guide</span><h3>' + t[0] + '</h3><p>' + t[1] + '</p></div></article>' }).join("");
+        $("y").textContent = new Date().getFullYear();
+        $("f").addEventListener("submit", function (e) {
+            e.preventDefault(); var f = e.target;
+            var m = "Hello, I'm " + f.n.value + ". I'd like to book a fitting for: " + f.o.value + ". I need it by " + f.d.value + "." + (f.t.value ? " Notes: " + f.t.value : "");
+            window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m), "_blank");
+        });
+    </script>
+</body>
+
+</html>
